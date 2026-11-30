@@ -93,3 +93,26 @@ for run in "${HIT_RUNS[@]}"; do
 done
 
 echo "Assembly & RNAfold complete. Outputs in ${HITS_DIR}"
+
+# -------------------------------------------------------------------------
+# Extract top 10 longest non-Obelisk contigs (>= 500 nt) for BLASTn
+# -------------------------------------------------------------------------
+NON_OBELISK_FA="results/hits/${RUN}_coassembled_microbiome.fa"
+
+if [[ -s "${SPADES_OUT}/transcripts.fasta" ]]; then
+  if [[ -s "results/hits/${RUN}_obelisk_hits.fa" ]]; then
+    # Exclude Obelisk hit IDs, keep contigs >= 500 nt, sort longest-first, take top 10
+    seqkit grep -v -f <(seqkit seq -n -i "results/hits/${RUN}_obelisk_hits.fa") \
+      "${SPADES_OUT}/transcripts.fasta" \
+      | seqkit seq -m 500 \
+      | seqkit sort -l -r \
+      | seqkit head -n 10 \
+      > "${NON_OBELISK_FA}"
+  else
+    # Fallback if candidate list is empty: export top 10 longest contigs >= 500 nt
+    seqkit seq -m 500 "${SPADES_OUT}/transcripts.fasta" \
+      | seqkit sort -l -r \
+      | seqkit head -n 10 \
+      > "${NON_OBELISK_FA}"
+  fi
+fi
