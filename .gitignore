@@ -1,0 +1,24 @@
+# Large sequencing & intermediate alignment/assembly artifacts
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.sra
+*.sam
+*.bam
+*.bai
+*.cram
+*.bt2
+*.bt2l
+work/
+spades_out/
+tmp/
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.Rhistory
+*.RData
+.Rproj.user/
+__pycache__/
+*.pyc
