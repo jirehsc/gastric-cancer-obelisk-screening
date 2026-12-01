@@ -1,0 +1,2 @@
+Run	Machine	Raw_Reads_Est	Clean_Reads	NonHost_Reads	NonHost_Pct	Obelisk_Mapped_Reads	Hit_Flag	Status
+ERR15562885	pc_wsl2	23438903	2869539	1352605	47.14	2724028	1	OK
